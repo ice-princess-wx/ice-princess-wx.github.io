@@ -708,8 +708,31 @@
       cursor: pointer;
     }
 
-    .detail-img-wrap { width: 100%; height: 190px; }
+    .detail-img-wrap { position: relative; width: 100%; height: 260px; background-color: #FFFBF0; }
     .detail-img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .detail-gallery-dots {
+      position: absolute;
+      left: 50%;
+      bottom: 10px;
+      transform: translateX(-50%);
+      display: flex;
+      gap: 6px;
+      background-color: rgba(0, 0, 0, 0.38);
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+    .detail-gallery-dot {
+      font-size: 11px;
+      color: rgba(255, 255, 255, 0.78);
+      padding: 1px 7px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+    .detail-gallery-dot.active {
+      background-color: #FFFFFF;
+      color: #4A3528;
+      font-weight: 700;
+    }
     .detail-placeholder {
       width: 100%;
       height: 100%;
@@ -1150,7 +1173,8 @@
         </div>
         <div class="poster-actions">
           <div class="btn-secondary" style="flex:1;" onclick="closePosterModal()">返回修改</div>
-          <div class="btn-primary" style="flex:1.3;" onclick="downloadReceiptImage()">保存/下载图片</div>
+          <div id="posterDownloadBtn" class="btn-primary" style="flex:1.3;" onclick="downloadReceiptImage()">保存/下载图片</div>
+          <div id="posterWechatCopyBtn" class="btn-primary hidden" style="flex:1.3;" onclick="copyOrderText()">顺便复制文字清单</div>
         </div>
       </div>
     </div>
@@ -1518,18 +1542,30 @@
       }
     }
 
+    function switchDetailPhoto(idx) {
+      state.detailPhotoIndex = idx;
+      renderDetailModal();
+    }
+
     function renderDetailModal() {
       if (!state.detailItemId) return;
       const item = ITEM_MAP[state.detailItemId];
       if (!item) return;
       const qty = state.cart[item.id] || 0;
+      const photos = (item.gallery && item.gallery.length > 0) ? item.gallery : (item.image ? [item.image] : []);
+      const activeIdx = Math.min(state.detailPhotoIndex || 0, Math.max(0, photos.length - 1));
 
-      document.getElementById('detailImgWrap').innerHTML = item.image
-        ? `<img class="detail-img" src="${escapeHtml(item.image)}" alt="" />`
-        : `<div class="detail-placeholder" style="background-color:${item.bgColor};">
+      if (photos.length > 0) {
+        const dotsHtml = photos.length > 1
+          ? `<div class="detail-gallery-dots">${photos.map((_, i) => `<span class="detail-gallery-dot ${i === activeIdx ? 'active' : ''}" onclick="switchDetailPhoto(${i})">图${i + 1}</span>`).join('')}</div>`
+          : '';
+        document.getElementById('detailImgWrap').innerHTML = `<img class="detail-img" src="${escapeHtml(photos[activeIdx])}" alt="" />${dotsHtml}`;
+      } else {
+        document.getElementById('detailImgWrap').innerHTML = `<div class="detail-placeholder" style="background-color:${item.bgColor};">
              <img class="detail-placeholder-icon" src="${item.categoryIcon}" alt="" />
              <span class="detail-placeholder-text" style="color:${item.accentColor};">${escapeHtml(item.categoryName)}</span>
            </div>`;
+      }
 
       const catTag = document.getElementById('detailCatTag');
       catTag.textContent = item.categoryName;
@@ -1717,6 +1753,7 @@
 
     function openDetail(id) {
       state.detailItemId = id;
+      state.detailPhotoIndex = 0;
       document.getElementById('detailModal').classList.remove('hidden');
       renderDetailModal();
     }
@@ -2089,6 +2126,9 @@
       try {
         lastPosterDataUrl = canvas.toDataURL('image/png');
         document.getElementById('posterImg').src = lastPosterDataUrl;
+        const isWeChat = /MicroMessenger/i.test(navigator.userAgent);
+        document.getElementById('posterDownloadBtn').classList.toggle('hidden', isWeChat);
+        document.getElementById('posterWechatCopyBtn').classList.toggle('hidden', !isWeChat);
         document.getElementById('posterModal').classList.remove('hidden');
       } catch (err) {
         showToast('生成图片失败，请尝试直接手机截图~');
