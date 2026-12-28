@@ -62,8 +62,9 @@ window.MENU_CATEGORIES = [
       { id: 'njj_11', name: '花生脆皮糯叽叽', price: 5, unit: '个', remark: '香脆花生脆皮包裹软糯内芯', image: './images/dishes/njj_11.jpg' },
       { id: 'njj_12', name: '太阳花糯叽叽', price: 20, unit: '个', remark: '精致大太阳花造型，20元/个', image: '' },
       { id: 'njj_13', name: '香芋糯叽叽', price: 3, unit: '个', remark: '绵密香芋味，清甜不腻', image: './images/dishes/njj_13.jpg' },
-      { id: 'njj_14', name: '大板砖糯叽叽', price: 8, unit: '个', remark: '厚实大板砖造型，吃着过瘾', image: './images/dishes/njj_14.jpg' },
-      { id: 'njj_15', name: '百香果毛巾卷', price: 15, unit: '个', remark: '百香果风味毛巾卷造型，层次满满', image: '' }
+      { id: 'njj_14', name: '大板砖糯叽叽', price: 6, unit: '个', remark: '厚实大板砖造型，吃着过瘾', image: './images/dishes/njj_14.jpg' },
+      { id: 'njj_15', name: '百香果毛巾卷', price: 15, unit: '个', remark: '百香果风味毛巾卷造型，层次满满', image: '' },
+      { id: 'njj_16', name: '火龙果糯叽叽', price: 3, unit: '个', remark: '红心火龙果风味，清爽软糯', image: './images/dishes/njj_16.jpg' }
     ]
   },
   {
@@ -100,7 +101,8 @@ window.MENU_CATEGORIES = [
       { id: 'pm_23', name: '脆皮泡沫', price: 5, unit: '个', remark: '香脆外皮包裹绵密泡沫', image: './images/dishes/pm_23.jpg' },
       { id: 'pm_24', name: '爱心脆皮泡沫', price: 5, unit: '个', remark: '可爱爱心造型脆皮泡沫', image: '' },
       { id: 'pm_25', name: '大兔子泡沫', price: 5, unit: '个', remark: '萌趣大兔子造型，拍照好看', image: './images/dishes/pm_25.jpg' },
-      { id: 'pm_26', name: '蝴蝶泡沫', price: 4, unit: '个', remark: '精致蝴蝶造型泡沫冰', image: './images/dishes/pm_26.jpg' }
+      { id: 'pm_26', name: '蝴蝶泡沫', price: 4, unit: '个', remark: '精致蝴蝶造型泡沫冰', image: './images/dishes/pm_26.jpg' },
+      { id: 'pm_27', name: '大饼干原味泡沫', price: 4, unit: '个', remark: '可爱大饼干造型，经典原味酥脆绵密', image: './images/dishes/pm_27.jpg' }
     ]
   },
   {
